@@ -1,0 +1,19 @@
+#include <Servo.h>
+
+Servo gate;
+
+void setup() {
+  pinMode(2, INPUT_PULLUP);
+  gate.attach(9);
+  gate.write(90);
+}
+
+void loop() {
+  if (digitalRead(2) == LOW) {
+    gate.write(0);
+    delay(500);
+    gate.write(90);
+    while (digitalRead(2) == LOW); 
+    delay(50);                       
+  }
+}
